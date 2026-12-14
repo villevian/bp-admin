@@ -3,13 +3,21 @@
    2) Select any text in the lesson → a "＋" bubble appears → the phrase goes to the student's own vocabulary.
    Usage (end of <body>): <script src="https://villevian.github.io/bp-admin/vocab-kit.js" defer></script>
    Data: <site>/vocab.json ({level, items:[{id,l,g,en,uk,df,ex}]}); student code = global CODE of the page (or data-code).
-   Storage: Supabase "Business Partner", save_hw / get_my_hw, lesson key "BP <LEVEL> Vocabulary" (same as vocab.html). */
+   Storage: Supabase "Business Partner", save_hw / get_my_hw, lesson key "BP <LEVEL> Vocabulary" (same as vocab.html).
+   3) Word details shared by all sites: lexicon.json next to this file (IPA, part of speech, collocations, word family, nuances & synonyms, tip).
+      Pages with their own word cards (a.vw + const VI) open this card too, with the page's words.
+   4) Loads mark-kit.js (teacher marks: highlight, bold, italic, strikethrough). */
+(function () { // teacher marks: load once, also in Teacher view
+  try { if (!window.__mkit && !document.querySelector('script[src*="mark-kit.js"]')) { const me = document.currentScript, e = document.createElement("script");
+    e.src = new URL("mark-kit.js", (me && me.src) || "https://villevian.github.io/bp-admin/vocab-kit.js").href; e.defer = true; document.head.appendChild(e); } } catch (e) {}
+})();
 (function () {
   if (new URLSearchParams(location.search).has("view")) return;
   if (window.__vkit) return; window.__vkit = 1;
   const me = document.currentScript || document.querySelector('script[src*="vocab-kit.js"]');
   const SB = "https://zuegojpfhgigsvyrnymt.supabase.co", KEY = "sb_publishable__Xn8xRhne9Hp2ckaXu6xCQ_MOe52bng";
   let PCODE = (me && me.dataset.code) || ""; try { if (!PCODE && typeof STUDENT_CODE !== "undefined") PCODE = STUDENT_CODE || ""; } catch (e) {} try { if (!PCODE && typeof CODE !== "undefined") PCODE = CODE || ""; } catch (e) {}
+  const LEXURL = new URL("lexicon.json", (me && me.src) || "https://villevian.github.io/bp-admin/vocab-kit.js").href;
   const seg = location.pathname.split("/").filter(Boolean);
   const ROOT = (me && me.dataset.root) || (location.hostname.endsWith("github.io") && seg.length ? "/" + seg[0] + "/" : (location.pathname.replace(/lessons\/.*$/, "")));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -37,6 +45,12 @@
   .vk-plus{position:absolute;z-index:9998;display:none;background:#5b5fc7;color:#fff;border:0;border-radius:20px;padding:7px 13px;font:600 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap}
   .vk-plus.on{display:block}
   .vk-fab{position:fixed;right:16px;bottom:16px;z-index:9997;background:#fff;color:#4044a8;border:1.5px solid #c9cbef;border-radius:24px;padding:8px 14px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .vk-ip{font-size:15px;font-weight:400;color:#6d6e70}.vk-pos{display:inline-block;font-size:12px;font-weight:600;color:#4044a8;background:#eeeffb;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+  .vk-co{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.vk-co span{background:#f3f4f6;border:1px solid #e2e3e7;border-radius:10px;padding:2px 9px;font-size:14.5px;cursor:pointer}.vk-co span:hover{border-color:#5b5fc7}
+  .vk-fam{margin:4px 0 0;padding-left:18px}.vk-fam li{margin:1px 0}.vk-fam i,.vk-syn i{color:#6d6e70;font-size:13.5px}
+  .vk-nu{background:#f4f6fd;border:1px solid #dfe3f6;border-radius:12px;padding:10px 12px;margin-top:6px}.vk-nu p{margin:0 0 6px}
+  .vk-syn{margin:0;padding:0;list-style:none}.vk-syn li{padding:5px 0;border-top:1px solid #e3e6f3}.vk-syn li:first-child{border-top:0}.vk-syn b{font-weight:600;color:#231f20}
+  .vk-tip{margin-top:10px;font-size:14.5px;background:#fff8e1;border-radius:10px;padding:7px 10px}
   .vk-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#23824a;color:#fff;border-radius:12px;padding:9px 16px;font:500 15px system-ui,sans-serif;z-index:10000;display:none}.vk-toast.on{display:block}`;
   document.head.insertAdjacentHTML("beforeend", "<style>" + css + "</style>");
 
@@ -78,15 +92,23 @@
   let LIST = [], cur = 0;
   function card(i) {
     cur = (i + LIST.length) % LIST.length; const it = LIST[cur]; const mine = inMine(it);
+    const X = lex(it.en) || {}, ip = it.ip || X.ip || "", pos = it.pos || X.pos || "";
+    const co = [...new Set([...asList(it.co), ...asList(X.co)].map(c => String(c).trim()).filter(Boolean))];
+    const fam = Array.isArray(X.fam) ? X.fam : [], syn = Array.isArray(X.syn) ? X.syn : [];
     document.getElementById("vkBox").innerHTML = `<button class="x" title="close">×</button>
-      <div class="vk-en">${esc(it.en)} <button class="vk-b" data-say="en">🔊</button></div>${it.uk ? `<div class="vk-uk">${esc(it.uk)}</div>` : ""}
+      <div class="vk-en">${esc(it.en)}${ip ? ` <span class="vk-ip">${esc(ip)}</span>` : ""} <button class="vk-b" data-say="en">🔊</button></div>${it.uk || pos ? `<div class="vk-uk">${esc(it.uk || "")}${pos ? `<span class="vk-pos">${esc(pos)}</span>` : ""}</div>` : ""}
       ${it.df ? `<div class="vk-lb">Meaning</div><div>${esc(it.df)}</div>` : ""}
       ${it.ex ? `<div class="vk-lb">Example</div><div class="vk-ex">${esc(it.ex)} <button class="vk-b" style="padding:1px 8px" data-say="ex">🔊</button></div>` : ""}
+      ${co.length ? `<div class="vk-lb">Collocations</div><div class="vk-co">${co.map(c => `<span data-sayt="${esc(c)}" title="Listen">${esc(c)}</span>`).join("")}</div>` : ""}
+      ${fam.length ? `<div class="vk-lb">Word family</div><ul class="vk-fam">${fam.map(f => `<li><b>${esc(f[0])}</b> <i>${esc(f[1] || "")}</i>${f[2] ? " — " + esc(f[2]) : ""}</li>`).join("")}</ul>` : ""}
+      ${X.nu || syn.length ? `<div class="vk-lb">Nuances &amp; synonyms</div><div class="vk-nu">${X.nu ? `<p>${esc(X.nu)}</p>` : ""}${syn.length ? `<ul class="vk-syn">${syn.map(y => `<li><b>${esc(y[0])}</b> — ${esc(y[1] || "")}${y[2] ? ` <i>(${esc(y[2])})</i>` : ""}</li>`).join("")}</ul>` : ""}</div>` : ""}
+      ${X.tip ? `<div class="vk-tip">💡 ${esc(X.tip)}</div>` : ""}
       <div class="vk-row"><span><button class="vk-b ${mine ? "ok" : "a"}" id="vkAdd">${mine ? "★ In my vocabulary" : "＋ My vocabulary"}</button>${mine ? ' <button class="vk-b" id="vkDel" title="Remove from My vocabulary">✕ Remove</button>' : ""}</span>
       <div class="vk-nav">${LIST.length > 1 ? '<button class="vk-b" data-go="-1">←</button><button class="vk-b" data-go="1">→</button>' : ""}</div></div>`;
     const box = document.getElementById("vkBox");
     box.querySelector(".x").onclick = close;
     box.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(it[b.dataset.say]));
+    box.querySelectorAll("[data-sayt]").forEach(b => b.onclick = () => say(b.dataset.sayt));
     box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => card(cur + +b.dataset.go));
     document.getElementById("vkAdd").onclick = async () => {
       await loadS(); if (inMine(it)) return;
@@ -110,12 +132,26 @@
     return DATA.items.find(x => norm(x.en) === n) || DATA.items.find(x => stem(x.en) === s) ||
       DATA.items.find(x => String(x.en).split(/ \/ | – | - /).map(norm).includes(n)) || DATA.items.find(x => String(x.en).split(/ \/ | – | - /).map(stem).includes(s)) || null;
   }
-  let CHIPS = [];
+  let LEX = {};
+  const lexKey = s => norm(s).replace(/^(a|an|the|to) /, "");
+  const lex = en => LEX[lexKey(en)] || LEX[norm(en)] || null;
+  const asList = v => Array.isArray(v) ? v : (v ? String(v).split(/\s*[;\n]\s*/) : []);
+  let CHIPS = [], CIDX = [];
+  function initVw() { // pages with their own word cards (vcard.py: a.vw + const VI): open this card instead, same words
+    const vw = [...document.querySelectorAll("a.vw")]; if (!vw.length) return false;
+    let V = null; try { V = VI; } catch (e) {} if (!Array.isArray(V)) return true;
+    LIST = V.map(v => { const f = findItem(v.en); return Object.assign({}, f || {}, v, { id: f ? f.id : undefined }); });
+    CHIPS = vw; CIDX = vw.map(a => +a.dataset.i);
+    document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a.vw"); if (!a) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); card(+a.dataset.i); }, true);
+    vw.forEach(a => { a.classList.add("vk-chip"); a.title = "Click: translation, collocations, word family, nuances, 🔊"; });
+    markChips(); return true;
+  }
   function initChips() {
+    if (initVw()) return;
     const box = document.querySelector("details.voc"); if (!box) return;
-    if (box.querySelector("a.vw")) return; // page already has its own word cards
     CHIPS = [...box.querySelectorAll(".vg > span")];
-    if (!CHIPS.length) return;
+    if (!CHIPS.length) return; CIDX = CHIPS.map((el, i) => i);
     LIST = CHIPS.map(el => {
       const tr = el.querySelector("em.tr, small"); const uk0 = tr ? tr.textContent.replace(/^[\s—-]+/, "").trim() : "";
       const en = (tr ? el.textContent.replace(tr.textContent, "") : el.textContent).trim();
@@ -127,7 +163,7 @@
       sm.insertAdjacentHTML("afterend", '<div class="vk-hint">👆 Click any word to see the translation, an example and to hear it. Select any text in the lesson and press <b>＋</b> to save it.</div>');
     markChips();
   }
-  function markChips() { if (!S) return; CHIPS.forEach((el, i) => el.classList.toggle("vk-in", !!inMine(LIST[i]))); }
+  function markChips() { if (!S) return; CHIPS.forEach((el, i) => { const it = LIST[CIDX[i]]; if (it) el.classList.toggle("vk-in", !!inMine(it)); }); }
 
   // ---------- select text → ＋ ----------
   const plus = document.createElement("button"); plus.className = "vk-plus"; plus.type = "button"; plus.textContent = "＋ My vocabulary";
@@ -182,7 +218,8 @@
   function boot() {
     document.body.append(ov, plus);
     document.body.insertAdjacentHTML("beforeend", `<a class="vk-fab" href="${ROOT}vocab.html" target="_blank">📚 My vocabulary</a><div class="vk-toast"></div>`);
-    fetch(ROOT + "vocab.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+    const lexP = fetch(LEXURL, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { LEX = (d && d.words) || {}; });
+    Promise.all([fetch(ROOT + "vocab.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null), lexP]).then(([d]) => {
       if (d) DATA = d; LKEY = "BP " + (DATA.level || "B1") + " Vocabulary"; initChips(); loadS().then(markChips);
     });
   }

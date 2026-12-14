@@ -1,0 +1,498 @@
+{
+ "_about": "Shared word details for Business Partner word cards (vocab-kit.js). Key = headword in lower case without a / an / the / to. Fields: pos, co (collocations), fam ([word, part of speech, translation]), nu (nuance), syn ([word, how it differs, translation]), tip.",
+ "words": {
+  "essential": {
+   "pos": "adjective",
+   "co": [
+    "essential skills",
+    "an essential requirement",
+    "absolutely essential",
+    "essential for the job",
+    "it is essential to + verb"
+   ],
+   "fam": [
+    [
+     "essence",
+     "noun",
+     "суть, головне"
+    ],
+    [
+     "essentially",
+     "adverb",
+     "по суті"
+    ],
+    [
+     "the essentials",
+     "noun, plural",
+     "найнеобхідніше"
+    ]
+   ],
+   "nu": "Essential = you must have it. Without it, it does not work and the company says no.",
+   "syn": [
+    [
+     "important",
+     "it matters a lot, but maybe you can work without it: Teamwork is important.",
+     "важливий"
+    ],
+    [
+     "significant",
+     "big enough to notice or to change something, often about numbers and changes: a significant increase in sales. It does not mean ‘must have’.",
+     "значний, суттєвий"
+    ],
+    [
+     "necessary",
+     "needed for a reason, more neutral: Is a degree necessary?",
+     "необхідний"
+    ],
+    [
+     "vital / crucial",
+     "very strong, like essential. Crucial is often about one moment or decision: a crucial meeting.",
+     "життєво важливий / вирішальний"
+    ],
+    [
+     "≠ desirable / nice to have",
+     "the opposite in a job ad: good to have, not a must.",
+     "бажаний"
+    ]
+   ],
+   "tip": "In job ads you often see two lists: Essential (must have) and Desirable (nice to have)."
+  },
+  "vacancy": {
+   "pos": "noun",
+   "co": [
+    "have a vacancy",
+    "advertise / post a vacancy",
+    "fill a vacancy",
+    "apply for a vacancy",
+    "a vacancy for a Junior Developer"
+   ],
+   "fam": [
+    [
+     "vacant",
+     "adjective",
+     "вільний, незайнятий (a vacant position)"
+    ]
+   ],
+   "nu": "A vacancy is the free job itself. The text about it on DOU or LinkedIn is a job ad.",
+   "syn": [
+    [
+     "position / role",
+     "a job in a company, free or not: She has a new role.",
+     "посада, роль"
+    ],
+    [
+     "opening",
+     "informal, common in IT: We have two openings.",
+     "відкрита вакансія"
+    ],
+    [
+     "job ad / job posting",
+     "the text that describes the vacancy",
+     "оголошення про вакансію"
+    ]
+   ],
+   "tip": "Not vacation: vacation = holiday (відпустка)."
+  },
+  "candidate": {
+   "pos": "noun",
+   "co": [
+    "a strong candidate",
+    "the best candidate",
+    "interview a candidate",
+    "a shortlist of candidates",
+    "a candidate for the job"
+   ],
+   "fam": [
+    [
+     "candidacy",
+     "noun",
+     "кандидатура"
+    ]
+   ],
+   "nu": "A candidate is a person the company is thinking about for the job.",
+   "syn": [
+    [
+     "applicant",
+     "anyone who sent a CV. Not every applicant becomes a candidate on the shortlist.",
+     "заявник, претендент"
+    ],
+    [
+     "job seeker",
+     "a person who is looking for a job in general",
+     "шукач роботи"
+    ]
+   ]
+  },
+  "useful": {
+   "pos": "adjective",
+   "co": [
+    "useful experience",
+    "useful skills",
+    "really useful",
+    "useful for the job",
+    "it is useful to + verb"
+   ],
+   "fam": [
+    [
+     "use",
+     "verb",
+     "використовувати"
+    ],
+    [
+     "use",
+     "noun",
+     "користь, використання"
+    ],
+    [
+     "useless",
+     "adjective",
+     "марний"
+    ],
+    [
+     "usefully",
+     "adverb",
+     "з користю"
+    ]
+   ],
+   "nu": "In a job ad, useful = a plus, not a must.",
+   "syn": [
+    [
+     "helpful",
+     "often about people or advice: Karen is very helpful.",
+     "корисний, готовий допомогти"
+    ],
+    [
+     "desirable",
+     "formal, in job ads: Desirable: a degree in IT.",
+     "бажаний"
+    ],
+    [
+     "nice to have",
+     "informal, common in IT ads: Nice to have: Docker.",
+     "буде плюсом"
+    ],
+    [
+     "≠ essential",
+     "a must, not just a plus",
+     "обов’язковий"
+    ]
+   ]
+  },
+  "degree in": {
+   "pos": "noun + preposition",
+   "co": [
+    "a degree in computer science",
+    "a bachelor’s / master’s degree",
+    "have / get a degree",
+    "a university degree",
+    "a degree from KPI"
+   ],
+   "fam": [
+    [
+     "graduate",
+     "verb / noun",
+     "закінчити університет / випускник"
+    ],
+    [
+     "graduation",
+     "noun",
+     "випуск, закінчення навчання"
+    ]
+   ],
+   "nu": "Ukrainian «диплом» about university = a degree in English.",
+   "syn": [
+    [
+     "diploma",
+     "often a shorter course or a school paper, not a university degree",
+     "диплом (курсів, коледжу)"
+    ],
+    [
+     "qualification",
+     "a general word: degrees, certificates, courses",
+     "кваліфікація"
+    ]
+   ]
+  },
+  "experience in": {
+   "pos": "noun + preposition",
+   "co": [
+    "experience in e-commerce",
+    "two years’ experience in",
+    "work experience",
+    "have / get / gain experience",
+    "relevant experience"
+   ],
+   "fam": [
+    [
+     "experienced",
+     "adjective",
+     "досвідчений"
+    ],
+    [
+     "inexperienced",
+     "adjective",
+     "недосвідчений"
+    ],
+    [
+     "experience",
+     "verb",
+     "переживати, відчувати"
+    ]
+   ],
+   "nu": "Experience (досвід роботи) is uncountable: a lot of experience, not many experiences. An experience = one thing that happened to you.",
+   "syn": [
+    [
+     "experience in",
+     "an area or industry: experience in banking, in e-commerce",
+     "досвід у сфері"
+    ],
+    [
+     "experience with",
+     "a tool or technology: experience with C#, with Jira",
+     "досвід роботи з"
+    ],
+    [
+     "background in",
+     "your past studies and work in general: a background in maths",
+     "бекграунд, підготовка"
+    ]
+   ]
+  },
+  "qualifications": {
+   "pos": "noun, plural",
+   "co": [
+    "good / the right qualifications",
+    "academic qualifications",
+    "professional qualifications",
+    "have / get qualifications",
+    "qualifications for the job"
+   ],
+   "fam": [
+    [
+     "qualify",
+     "verb",
+     "мати право, кваліфікуватися"
+    ],
+    [
+     "qualified",
+     "adjective",
+     "кваліфікований"
+    ],
+    [
+     "unqualified",
+     "adjective",
+     "некваліфікований"
+    ]
+   ],
+   "nu": "Qualifications are papers: degrees, certificates, courses. Skills are what you can do.",
+   "syn": [
+    [
+     "skills",
+     "what you can do: good communication skills",
+     "навички"
+    ],
+    [
+     "certificate",
+     "one document after a course or exam",
+     "сертифікат"
+    ],
+    [
+     "degree",
+     "a qualification from a university",
+     "диплом про вищу освіту"
+    ]
+   ]
+  },
+  "choose": {
+   "pos": "verb (choose – chose – chosen)",
+   "co": [
+    "choose a candidate",
+    "choose between A and B",
+    "choose from a list",
+    "choose carefully",
+    "choose to + verb"
+   ],
+   "fam": [
+    [
+     "choice",
+     "noun",
+     "вибір"
+    ],
+    [
+     "chose",
+     "past simple",
+     "обрав"
+    ],
+    [
+     "chosen",
+     "past participle",
+     "обраний"
+    ]
+   ],
+   "nu": "Present Perfect: We have chosen two candidates.",
+   "syn": [
+    [
+     "pick",
+     "informal, the same meaning: Pick one!",
+     "вибрати"
+    ],
+    [
+     "select",
+     "more formal, often a process: We selected three candidates for interview.",
+     "відібрати"
+    ],
+    [
+     "decide",
+     "about an action: decide to hire her, decide on a candidate",
+     "вирішити"
+    ]
+   ]
+  },
+  "best person for the job": {
+   "pos": "phrase",
+   "co": [
+    "the right person for the job",
+    "the best person for the role",
+    "perfect for the job",
+    "a good fit for the team"
+   ],
+   "nu": "Use it to give your choice and a reason: I think X is the best person for the job because…",
+   "syn": [
+    [
+     "a good fit",
+     "matches the team and how it works, not only the skills",
+     "підходить команді"
+    ],
+    [
+     "qualified for the job",
+     "has the papers and skills the job needs",
+     "кваліфікований для цієї посади"
+    ]
+   ]
+  },
+  "interview": {
+   "pos": "noun and verb",
+   "co": [
+    "a job interview",
+    "a technical interview",
+    "have / go to an interview",
+    "interview a candidate",
+    "invite someone for an interview"
+   ],
+   "fam": [
+    [
+     "interviewer",
+     "noun",
+     "той, хто проводить співбесіду"
+    ],
+    [
+     "interviewee",
+     "noun",
+     "той, з ким проводять співбесіду"
+    ]
+   ],
+   "nu": "Interview is a noun and a verb: I have an interview tomorrow. Karen interviews candidates on Monday.",
+   "syn": [
+    [
+     "screening call",
+     "a short first call with HR before the real interview",
+     "перший дзвінок з HR"
+    ],
+    [
+     "meeting",
+     "a general word; an interview is a special meeting to check a candidate",
+     "зустріч"
+    ]
+   ]
+  },
+  "work for": {
+   "pos": "verb + preposition",
+   "co": [
+    "work for a bank",
+    "work for an online shop",
+    "work for a big company",
+    "have worked for"
+   ],
+   "fam": [
+    [
+     "worker",
+     "noun",
+     "працівник"
+    ],
+    [
+     "work",
+     "noun, uncountable",
+     "робота"
+    ]
+   ],
+   "nu": "The preposition after work changes the meaning.",
+   "syn": [
+    [
+     "work for",
+     "a company or a boss: He works for SoftServe.",
+     "працювати на компанію"
+    ],
+    [
+     "work at",
+     "a place: She works at the office in Lviv.",
+     "працювати в місці"
+    ],
+    [
+     "work in",
+     "an area or department: He works in IT, in sales.",
+     "працювати в сфері"
+    ],
+    [
+     "work on",
+     "a project or task: I work on the checkout page.",
+     "працювати над"
+    ],
+    [
+     "work with",
+     "people or tools: I work with Karen, with C#.",
+     "працювати з"
+    ]
+   ]
+  },
+  "travel for work": {
+   "pos": "phrase",
+   "co": [
+    "travel for work",
+    "travel abroad",
+    "travel a lot",
+    "go on a business trip",
+    "a business trip to Poland"
+   ],
+   "fam": [
+    [
+     "traveller",
+     "noun",
+     "мандрівник"
+    ],
+    [
+     "travel",
+     "noun, uncountable",
+     "подорожі"
+    ]
+   ],
+   "nu": "Travel is the activity in general. One journey for work is a business trip.",
+   "syn": [
+    [
+     "trip",
+     "one journey there and back: a business trip",
+     "поїздка"
+    ],
+    [
+     "journey",
+     "the time on the road: a long journey",
+     "дорога, переїзд"
+    ],
+    [
+     "commute",
+     "travel to work every day",
+     "добиратися на роботу"
+    ]
+   ]
+  }
+ }
+}
