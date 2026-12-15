@@ -4,7 +4,7 @@
    Usage (end of <body>): <script src="https://villevian.github.io/bp-admin/vocab-kit.js" defer></script>
    Data: <site>/vocab.json ({level, items:[{id,l,g,en,uk,df,ex}]}); student code = global CODE of the page (or data-code).
    Storage: Supabase "Business Partner", save_hw / get_my_hw, lesson key "BP <LEVEL> Vocabulary" (same as vocab.html).
-   3) Word details shared by all sites: lexicon.json next to this file (IPA, part of speech, collocations, word family, nuances & synonyms, tip).
+   3) Word details shared by all sites: lexicon.json next to this file; a site may add <site>/lexicon.json (same format), which wins (IPA, part of speech, collocations, word family, nuances & synonyms, tip).
       Pages with their own word cards (a.vw + const VI) open this card too, with the page's words.
    4) Loads mark-kit.js (teacher marks: highlight, bold, italic, strikethrough). */
 (function () { // teacher marks: load once, also in Teacher view
@@ -218,7 +218,9 @@
   function boot() {
     document.body.append(ov, plus);
     document.body.insertAdjacentHTML("beforeend", `<a class="vk-fab" href="${ROOT}vocab.html" target="_blank">📚 My vocabulary</a><div class="vk-toast"></div>`);
-    const lexP = fetch(LEXURL, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { LEX = (d && d.words) || {}; });
+    const getJ = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const lexP = Promise.all([getJ(LEXURL), ROOT + "lexicon.json" !== LEXURL ? getJ(ROOT + "lexicon.json") : null]) // site lexicon.json (own words, own translation language) wins over the shared one
+      .then(([d, o]) => { LEX = Object.assign({}, (d && d.words) || {}, (o && o.words) || {}); });
     Promise.all([fetch(ROOT + "vocab.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null), lexP]).then(([d]) => {
       if (d) DATA = d; LKEY = "BP " + (DATA.level || "B1") + " Vocabulary"; initChips(); loadS().then(markChips);
     });
