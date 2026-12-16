@@ -94,8 +94,11 @@ function render(){
  <div class="bar1"><input id="q" placeholder="🔍 Пошук студента" value="${esc(Q)}"><label class="mut small">Сортувати: <select id="so"><option value="next">за наступним уроком</option><option value="name">за ім'ям</option><option value="left">за залишком уроків</option></select></label></div>
  <div class="grid">${list.map(c=>card(c,I[c.slug])).join("")||'<p class="empty">Нікого не знайдено.</p>'}</div>`;
  $("so").value=SORT;bind()}
+// students whose site is not bp-<slug> (same map as cabinets.html)
+const SITE={anna:"ge-anna",yana:"ge-yana","maria-kindieva":"ge-maria",maria:"outcomes-elementary-course/maria"};
+const siteOf=c=>c.site_url||("https://villevian.github.io/"+(SITE[c.slug]||("bp-"+c.slug))+"/");
 function card(c,i){
- const site=c.site_url||`https://villevian.github.io/bp-${c.slug}/`;
+ const site=siteOf(c);
  const nx=c.next_lesson?`<span class="pill ${i.past?"p-b":i.week?"p-ok":"p-n"}">${esc(whenTxt(c.next_lesson))}</span>${i.past?' <span class="small" style="color:var(--bad)">дата минула — онови</span>':""}${c.schedule?`<div class="small mut">${esc(c.schedule)}</div>`:""}`:`<span class="mut small">не вказано</span>${c.schedule?`<div class="small mut">${esc(c.schedule)}</div>`:""}`;
  const pay=c.payment==="company"?`<span class="pill p-n">компанія</span>`:`<div class="pay"><b style="color:${i.low?"var(--bad)":"var(--ink)"}">${c.lessons_left??"—"}</b><span class="small mut">уроків${c.lesson_price?" · "+esc(c.lesson_price):""}</span>
    <button class="btn l s" data-act="done" data-s="${esc(c.slug)}" title="Урок проведено: −1">✓ проведено −1</button>
@@ -133,7 +136,7 @@ function skillOf(t){t=(t||"").toLowerCase();
  if(/vocab|words|review|lexis|phrases|collocation/.test(t))return"Vocabulary";if(/grammar|meaning|signal|practice|structure|tense/.test(t))return"Grammar";
  if(/speak|lead-in|role|discuss/.test(t))return"Speaking";return"Other"}
 function candidates(c,lesson){const m=String(lesson).match(/(\d+)\.(\d+)/);if(!m)return[];const n=m[1]+"-"+m[2];
- const base=(c.site_url||`https://villevian.github.io/bp-${c.slug}/`).replace(/index\.html$/,"").replace(/\/?$/,"/");
+ const base=siteOf(c).replace(/index\.html$/,"").replace(/\/?$/,"/");
  const fs=/extra/i.test(lesson)?["extra.html"]:/homework/i.test(lesson)?["hw.html","hw-standard.html"]:["lesson.html","hw.html","extra.html"];
  const out=[];["all","all-classic","it"].forEach(t=>fs.forEach(f=>out.push(base+"lessons/"+n+"/"+t+"/"+f)));return out}
 async function partMap(c,lesson){const ck=lesson;if(PMAP[ck])return PMAP[ck];
