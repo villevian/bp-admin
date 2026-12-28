@@ -45,6 +45,7 @@
   .vk-plus{position:absolute;z-index:9998;display:none;background:#5b5fc7;color:#fff;border:0;border-radius:20px;padding:7px 13px;font:600 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap}
   .vk-plus.on{display:block}
   .vk-fab{position:fixed;right:16px;bottom:16px;z-index:9997;background:#fff;color:#4044a8;border:1.5px solid #c9cbef;border-radius:24px;padding:8px 14px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  body{padding-bottom:64px}@media(max-width:700px){.vk-fab{right:10px;bottom:10px;padding:9px 11px;font-size:18px;line-height:1}.vk-fab .vk-ft{display:none}}
   .vk-ip{font-size:15px;font-weight:400;color:#6d6e70}.vk-pos{display:inline-block;font-size:12px;font-weight:600;color:#4044a8;background:#eeeffb;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:middle}
   .vk-co{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.vk-co span{background:#f3f4f6;border:1px solid #e2e3e7;border-radius:10px;padding:2px 9px;font-size:14.5px;cursor:pointer}.vk-co span:hover{border-color:#5b5fc7}
   .vk-fam{margin:4px 0 0;padding-left:18px}.vk-fam li{margin:1px 0}.vk-fam i,.vk-syn i{color:#6d6e70;font-size:13.5px}
@@ -217,7 +218,7 @@
 
   function boot() {
     document.body.append(ov, plus);
-    document.body.insertAdjacentHTML("beforeend", `<a class="vk-fab" href="${ROOT}vocab.html" target="_blank">📚 My vocabulary</a><div class="vk-toast"></div>`);
+    document.body.insertAdjacentHTML("beforeend", `<a class="vk-fab" href="${ROOT}vocab.html" target="_blank" title="My vocabulary" aria-label="My vocabulary">📚<span class="vk-ft"> My vocabulary</span></a><div class="vk-toast"></div>`);
     const getJ = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
     const lexP = Promise.all([getJ(LEXURL), ROOT + "lexicon.json" !== LEXURL ? getJ(ROOT + "lexicon.json") : null]) // site lexicon.json (own words, own translation language) wins over the shared one
       .then(([d, o]) => { LEX = Object.assign({}, (d && d.words) || {}, (o && o.words) || {}); });
